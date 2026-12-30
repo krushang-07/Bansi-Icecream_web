@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;800&display=swap");
+
+.pg { --red: #c8102e; --black: #171212; --white: #fbf1dc; overflow: hidden; background: #fff; color: var(--black); font: 500 1.1rem/1.6 Nunito, sans-serif; }
+.pg *, .pg *::before { box-sizing: border-box; }
+.pg h1, .pg h2, .pg h3 { font-family: "Lilita One", cursive; font-weight: 400; line-height: 1.05; margin: 0 0 1rem; color: inherit; }
+.pg h1 { font-size: clamp(2.8rem, 6.5vw, 6rem); }
+.pg h2 { font-size: clamp(2rem, 4.5vw, 4rem); }
+.pg h1 span, .pg h2 span { color: var(--red); }
+.pg p { max-width: 36rem; }
+.pg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.pg-hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 4rem; align-items: center; padding: 9rem 6vw 5rem; background: var(--white); }
+.pg .pg-eyebrow { color: var(--red); font-weight: 800; }
+.pg-hero-img { aspect-ratio: 1; overflow: hidden; border: 10px solid #fff; animation: pg-blob 8s ease-in-out infinite; }
+
+.pg-marquee { background: var(--red); color: #fff; padding: .8rem 0; white-space: nowrap; font: 1.6rem "Lilita One", cursive; }
+.pg-marquee div { display: flex; width: max-content; animation: pg-marquee 25s linear infinite; }
+.pg-marquee span { padding-right: 2rem; }
+
+.pg-section { padding: 6rem 6vw; }
+.pg-center { text-align: center; }
+.pg-center p { margin: 0 auto 2rem; }
+.pg-dark { background: var(--black); color: var(--white); }
+
+.pg .pg-btn { display: inline-block; padding: 1rem 2rem; border: 0; border-radius: 99px; background: var(--red); color: #fff; font: 800 1rem Nunito, sans-serif; text-decoration: none; cursor: pointer; transition: transform .25s; }
+.pg .pg-btn:hover { transform: translateY(-4px) rotate(-2deg) scale(1.05); }
+.pg a:focus-visible, .pg button:focus-visible { outline: 3px dashed currentColor; outline-offset: 4px; }
+
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; }
+.pg-card { height: 100%; padding: 12px 12px 1.5rem; border-radius: 999px 999px 28px 28px; background: var(--white); text-align: center; transition: transform .35s, box-shadow .35s; }
+.pg-card:hover { transform: translateY(-14px) rotate(2deg); box-shadow: 0 20px 35px rgba(23, 18, 18, .18); }
+.pg-card-img { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 18px 18px; margin-bottom: 1rem; }
+.pg-card img { transition: transform .6s; }
+.pg-card:hover img { transform: scale(1.15) rotate(3deg); }
+
+.pg .pg-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 32px; background: var(--black); color: var(--white); }
+.pg .pg-form input, .pg .pg-form textarea { width: 100%; margin: 0; padding: 1rem 1.3rem; border: 3px solid transparent; border-radius: 18px; background: var(--white); color: var(--black); font: inherit; }
+.pg .pg-form input:focus, .pg .pg-form textarea:focus { outline: none; border-color: var(--red); }
+.pg-form h2, .pg-form textarea, .pg-form button { grid-column: 1 / -1; }
+.pg-form textarea { min-height: 150px; resize: vertical; }
+
+@keyframes pg-blob { 0%, 100% { border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%; } 50% { border-radius: 42% 58% 40% 60% / 60% 42% 58% 40%; } }
+@keyframes pg-marquee { to { transform: translateX(-50%); } }
+
+@media (max-width: 800px) { .pg-hero, .pg .pg-form { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pg *, .pg *::before { animation: none !important; transition: none !important; } }

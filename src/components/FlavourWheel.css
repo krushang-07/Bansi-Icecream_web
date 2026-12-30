@@ -1,0 +1,33 @@
+.fw { overflow: hidden; padding: 5rem 4vw; background: #fff; text-align: center; font-family: Nunito, sans-serif; }
+.fw *, .fw *::before { box-sizing: border-box; }
+.fw-title { min-height: 6rem; overflow: hidden; }
+.fw .fw-title h2 { margin: 0; color: #c8102e; font: 400 clamp(2.5rem, 7vw, 5.5rem) "Lilita One", cursive; text-transform: uppercase; }
+.fw-stage { position: relative; width: min(1100px, 100%); aspect-ratio: 10 / 6; margin: 0 auto; overflow: hidden; }
+.fw-wheel { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1; }
+.fw-ring, .fw-arm { position: absolute; inset: 9%; border: 1px solid rgba(23, 18, 18, .25); border-radius: 50%; }
+.fw-inner { inset: 13%; border-color: rgba(200, 16, 46, .4); }
+.fw-arm { border: 0; pointer-events: none; }
+.fw-arm i { position: absolute; top: -11px; left: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; background: #c8102e; }
+.fw-centre { position: absolute; top: 14%; left: 33%; width: 34%; height: 44%; }
+.fw-blob { position: absolute; inset: 0; border: 3px solid rgba(200, 16, 46, .2); border-radius: 48% 52% 42% 58% / 55% 45% 55% 45%; background: rgba(251, 241, 220, .8); animation: fw-spin 18s linear infinite; }
+.fw-two, .fw-three { background: none; inset: 5% 2%; animation-duration: 13s; animation-direction: reverse; }
+.fw-three { inset: 2% 7%; animation-duration: 23s; }
+.fw-art { position: absolute; inset: 6%; }
+.fw-art svg, .fw-art img { width: 100%; height: 100%; object-fit: contain; animation: fw-float 3s ease-in-out infinite; }
+.fw .fw-items button { position: absolute; translate: -50% -50%; rotate: var(--a); max-width: 9em; padding: .4rem .6rem; border: 0; background: #fff; color: #171212; font: 800 clamp(.85rem, 1.6vw, 1.15rem) / 1.15 Nunito, sans-serif; cursor: pointer; transition: color .3s, scale .3s; }
+.fw .fw-items button:hover, .fw .fw-items button.active { color: #c8102e; scale: 1.15; }
+.fw button:focus-visible, .fw a:focus-visible { outline: 3px dashed #c8102e; outline-offset: 3px; }
+.fw .fw-link { display: inline-block; margin-top: 2rem; padding: 1rem 2rem; border-radius: 99px; background: #c8102e; color: #fff; font-weight: 800; text-decoration: none; }
+@keyframes fw-spin { to { transform: rotate(360deg); } }
+@keyframes fw-float { 50% { transform: translateY(-12px) rotate(3deg); } }
+
+@media (max-width: 700px) {
+  .fw-stage { aspect-ratio: auto; overflow: visible; }
+  .fw-wheel { position: static; aspect-ratio: auto; }
+  .fw-ring, .fw-arm { display: none; }
+  .fw-centre { position: relative; top: 0; left: 0; width: min(300px, 90%); height: auto; aspect-ratio: 3 / 4; margin: 0 auto 2rem; }
+  .fw-items { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .fw .fw-items button { position: static; translate: none; rotate: none; border: 2px solid currentColor; border-radius: 99px; }
+  .fw .fw-items button:hover, .fw .fw-items button.active { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .fw *, .fw *::before { animation: none !important; transition: none !important; } }

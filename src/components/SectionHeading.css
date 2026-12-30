@@ -1,0 +1,21 @@
+.sh { display: flex; align-items: center; justify-content: center; gap: 3vw; width: 100%; margin-bottom: 2rem; text-align: center; }
+.sh-middle { flex: 0 1 auto; max-width: 760px; }
+.sh .sh-middle h2 { margin: 0; text-transform: uppercase; }
+.sh-wave { display: block; width: 190px; margin: .6rem auto 0; overflow: visible; color: #c8102e; }
+.sh-wave path { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; }
+.sh-wave circle { fill: currentColor; }
+.sh-trail { display: flex; flex: 1 1 0; flex-direction: column; gap: 14px; max-width: 280px; color: #c8102e; }
+.sh-left { align-items: flex-start; }
+.sh-right { align-items: flex-end; }
+.sh-trail i { position: relative; display: block; height: 9px; border-radius: 9px; background: currentColor; }
+.sh-trail i::after { content: ""; position: absolute; top: -4px; width: 17px; height: 17px; border-radius: 50%; background: currentColor; }
+.sh-left i::after { right: -24px; }
+.sh-right i::after { left: -24px; }
+.bh-story .sh-wave, .bh-story .sh-trail { color: #fbf1dc; }
+
+/* home page layout around the new headings */
+.bh .bh-heading { flex-direction: column; justify-content: center; }
+.bh-story > .sh { grid-column: 1 / -1; }
+.bh .bh-contact { flex-direction: column; text-align: center; }
+
+@media (max-width: 700px) { .sh-trail { display: none; } }

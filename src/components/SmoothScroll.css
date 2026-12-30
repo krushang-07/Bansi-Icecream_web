@@ -1,0 +1,9 @@
+/* slim red scrollbar in place of the default desktop one */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { border: 2px solid #fff; border-radius: 99px; background: #c8102e; }
+::-webkit-scrollbar-thumb:hover { background: #171212; }
+
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: #c8102e transparent; }
+}

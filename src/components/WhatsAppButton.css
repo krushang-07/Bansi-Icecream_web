@@ -1,0 +1,4 @@
+.wa { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 900; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #25d366; color: #fff; font-size: 34px; box-shadow: 0 8px 20px rgba(23, 18, 18, .25); animation: wa-ring 2s infinite; }
+.wa:focus-visible { outline: 3px dashed #171212; outline-offset: 4px; }
+@keyframes wa-ring { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .6); } 70%, 100% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); } }
+@media (prefers-reduced-motion: reduce) { .wa { animation: none; } }
