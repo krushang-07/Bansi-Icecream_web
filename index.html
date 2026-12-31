@@ -2,12 +2,105 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Website Logo -->
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Responsive -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>bansi-icecream</title>
+
+    <!-- SEO Information -->
+    <title>Bansi Ice Cream | Delicious Ice Cream, Cones, Cups & Candies</title>
+
+    <meta
+      name="description"
+      content="Discover delicious ice cream flavours from Bansi Ice Cream. Explore creamy cups, crunchy cones, candies, premium ice creams and family packs."
+    />
+
+    <meta
+      name="keywords"
+      content="Bansi Ice Cream, ice cream in India, ice cream Surat, ice cream Gujarat, ice cream cones, ice cream cups, chocolate ice cream, vanilla ice cream, mango ice cream, family ice cream packs, ice cream wholesale"
+    />
+
+    <meta name="author" content="Bansi Ice Cream" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="theme-color" content="#e73535" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bansi Ice Cream | Taste the Happiness" />
+    <meta
+      property="og:description"
+      content="Explore delicious Bansi Ice Cream flavours, cones, cups, candies and family packs."
+    />
+    <meta property="og:image" content="/logo.png" />
+    <meta property="og:site_name" content="Bansi Ice Cream" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Bansi Ice Cream | Taste the Happiness"
+    />
+    <meta
+      name="twitter:description"
+      content="Discover your favourite Bansi Ice Cream flavours."
+    />
+    <meta name="twitter:image" content="/logo.png" />
+
+    <!-- Canonical URL: Replace with your actual domain -->
+    <link rel="canonical" href="https://www.yourdomain.com/" />
+
+    <!-- Meta Pixel (Facebook & Instagram Tracking) -->
+    <!-- Replace YOUR_META_PIXEL_ID with your actual Pixel ID -->
+
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+
+      fbq("init", "YOUR_META_PIXEL_ID");
+      fbq("track", "PageView");
+    </script>
   </head>
+
   <body>
+    <!-- Meta Pixel NoScript -->
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=YOUR_META_PIXEL_ID&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
+
     <div id="root"></div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

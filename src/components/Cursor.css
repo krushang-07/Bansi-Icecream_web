@@ -1,0 +1,39 @@
+
+/* Hide normal cursor on desktop */
+@media (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+
+  .candy-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999999;
+    pointer-events: none;
+
+    font-size: 34px;
+    line-height: 1;
+
+    transform: translate(-20%, -20%) rotate(-25deg);
+
+    transition:
+      transform 0.18s ease,
+      font-size 0.18s ease;
+
+    will-change: left, top;
+  }
+
+  .candy-cursor.cursor-hover {
+    font-size: 44px;
+    transform: translate(-20%, -20%) rotate(15deg) scale(1.15);
+  }
+}
+
+/* Normal cursor on mobile */
+@media (pointer: coarse) {
+  .candy-cursor {
+    display: none;
+  }
+}

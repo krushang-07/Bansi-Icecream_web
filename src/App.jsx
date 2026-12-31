@@ -12,6 +12,7 @@ import Business from "./pages/Business";
 import Contact from "./pages/Contact";
 import SmoothScroll from "./components/SmoothScroll";
 import WhatsAppButton from "./components/WhatsAppButton";
+import CandyCursor from "./components/Cursor";
 
 function App() {
   const [ready, setReady] = useState(false);
@@ -22,6 +23,7 @@ function App() {
 
       {ready && (
         <>
+          <CandyCursor />
           <SmoothScroll />
           <Navbar />
 

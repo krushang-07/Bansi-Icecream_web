@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiMenu, FiX, FiArrowUpRight, FiShoppingBag } from "react-icons/fi";
+
 import logo from "../assets/images/logo.png";
 import "./Navbar.css";
 
@@ -15,16 +16,44 @@ const links = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") closeMenu();
+    };
+
+    const handleOutsideClick = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        closeMenu();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 1150) {
+        closeMenu();
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
-    <header className="bn">
+    <header className="bn" ref={menuRef}>
       <motion.div
         className="bn-bar"
         initial={{ y: -100, opacity: 0 }}
@@ -47,15 +76,18 @@ export default function Navbar() {
           <Link to="/products" className="bn-btn bn-cream" onClick={closeMenu}>
             <FiShoppingBag /> Our flavours
           </Link>
+
           <Link to="/business" className="bn-btn bn-white" onClick={closeMenu}>
             Partner with us
           </Link>
+
           <button
             type="button"
             className="bn-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
+            aria-controls="bn-mobile-menu"
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
@@ -65,10 +97,12 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.nav
+            id="bn-mobile-menu"
             className="bn-menu"
-            initial={{ opacity: 0, y: -20, scale: 0.9 }}
+            initial={{ opacity: 0, y: -15, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.9 }}
+            exit={{ opacity: 0, y: -15, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
           >
             {[{ name: "Home", path: "/" }, ...links].map((link) => (
               <NavLink
@@ -77,7 +111,8 @@ export default function Navbar() {
                 end={link.path === "/"}
                 onClick={closeMenu}
               >
-                {link.name} <FiArrowUpRight />
+                {link.name}
+                <FiArrowUpRight />
               </NavLink>
             ))}
           </motion.nav>

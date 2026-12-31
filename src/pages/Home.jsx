@@ -132,10 +132,10 @@ export default function Home() {
           <div className="bh-hero-copy">
             <p className="bh-welcome">Welcome to Bansi Ice Cream</p>
             <Bounce as="h1" text="Happiness is just one scoop away." />
-            <p>
+            {/* <p>
               Discover delightful flavours and make every little moment a
               celebration.
-            </p>
+            </p> */}
             <div className="bh-actions">
               <Button to="/products" light>
                 Explore our products
